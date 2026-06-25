@@ -1,3 +1,4 @@
+# .github/workflows/deploy.yml
 name: Deploy DevOps Toolkit to Pages
 
 on:
@@ -25,7 +26,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          submodules: true    
+          submodules: true    # IMPORTANT! fetches your submodule too!
 
       - name: Use a secret (demo)
         env:
@@ -38,8 +39,8 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.' 
+          path: '.'
 
       - name: Deploy
-        id: deployment 
+        id: deployment
         uses: actions/deploy-pages@v4
